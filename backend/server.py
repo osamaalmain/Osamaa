@@ -44,7 +44,7 @@ class Debtor(BaseModel):
 
 class Debt(BaseModel):
     id: Optional[str] = None
-    debtor_id: str
+    debtor_id: Optional[str] = None  # Make optional since we'll set it from debtor_name
     debtor_name: str
     amount: float
     reason: str
