@@ -56,7 +56,7 @@
       "short_name": "دين جديد",
       "description": "إضافة دين سريع",
       "url": "/?action=add-debt",
-      "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]
+      "icons": [{"src": "/icon-192.svg", "sizes": "192x192"}]
     },
     {
       "name": "تسجيل صوتي",
