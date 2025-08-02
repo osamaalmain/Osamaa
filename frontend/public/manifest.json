@@ -1,0 +1,71 @@
+{
+  "name": "قاهر الديون - جهاد المحاسبة",
+  "short_name": "قاهر الديون",
+  "description": "تطبيق إدارة الديون بالصوت والذكاء الاصطناعي - تطوير أسامة المعاين و سليمان الكامل",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#dc2626",
+  "orientation": "portrait-primary",
+  "categories": ["finance", "productivity", "utilities"],
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/icon-512.png", 
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "الواجهة الرئيسية - قاهر الديون"
+    },
+    {
+      "src": "/screenshot-narrow.png", 
+      "sizes": "750x1334",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "واجهة الجوال - قاهر الديون"
+    }
+  ],
+  "features": [
+    "voice-recognition",
+    "offline-storage", 
+    "pdf-generation",
+    "charts-analytics",
+    "push-notifications"
+  ],
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "shortcuts": [
+    {
+      "name": "تسجيل دين جديد",
+      "short_name": "دين جديد",
+      "description": "إضافة دين سريع",
+      "url": "/?action=add-debt",
+      "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "تسجيل صوتي",
+      "short_name": "صوت",  
+      "description": "تسجيل دين بالصوت",
+      "url": "/?action=voice-record",
+      "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}
