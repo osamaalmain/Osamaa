@@ -96,8 +96,11 @@ class DebtCrusherAPITester:
 
     def test_create_debtor(self):
         """Test creating a new debtor"""
+        # Use a unique name with timestamp to avoid conflicts
+        import time
+        timestamp = str(int(time.time()))
         test_debtor = {
-            "name": "أحمد محمد",
+            "name": f"محمد علي {timestamp}",
             "phone": "0501234567"
         }
         
