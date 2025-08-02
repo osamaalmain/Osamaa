@@ -259,7 +259,7 @@ class DebtCrusherAPITester:
             "PUT",
             f"api/debts/{self.created_debt_id}/status",
             200,
-            data="مسددة"
+            data={"status": "مسددة"}
         )[0]
 
     def test_get_specific_debtor(self):
