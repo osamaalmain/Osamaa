@@ -63,7 +63,7 @@
       "short_name": "صوت",  
       "description": "تسجيل دين بالصوت",
       "url": "/?action=voice-record",
-      "icons": [{"src": "/icon-192.png", "sizes": "192x192"}]
+      "icons": [{"src": "/icon-192.svg", "sizes": "192x192"}]
     }
   ],
   "related_applications": [],
