@@ -281,8 +281,11 @@ async def parse_voice_only(request: VoiceDebtRequest):
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"خطأ في تحليل الصوت: {str(e)}")
 
+class DebtStatusUpdate(BaseModel):
+    status: DebtStatus
+
 @app.put("/api/debts/{debt_id}/status")
-async def update_debt_status(debt_id: str, status: DebtStatus):
+async def update_debt_status(debt_id: str, status_update: DebtStatusUpdate):
     """Update debt status"""
     debt = await db.debts.find_one({"id": debt_id})
     if not debt:
@@ -290,7 +293,7 @@ async def update_debt_status(debt_id: str, status: DebtStatus):
     
     await db.debts.update_one(
         {"id": debt_id},
-        {"$set": {"status": status, "updated_at": datetime.now()}}
+        {"$set": {"status": status_update.status, "updated_at": datetime.now()}}
     )
     
     await update_debtor_totals(debt["debtor_id"])
