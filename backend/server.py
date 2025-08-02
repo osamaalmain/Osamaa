@@ -200,7 +200,9 @@ async def create_debtor(debtor: Debtor):
     debtor_data["created_at"] = datetime.now()
     debtor_data["updated_at"] = datetime.now()
     
-    await db.debtors.insert_one(debtor_data)
+    result = await db.debtors.insert_one(debtor_data)
+    # Remove the MongoDB ObjectId from response
+    debtor_data.pop("_id", None)
     return {"message": "تم إضافة المدين بنجاح", "debtor": debtor_data}
 
 @app.get("/api/debts")
