@@ -226,9 +226,11 @@ async def create_debt(debt: Debt):
     debt_data["created_at"] = datetime.now()
     debt_data["updated_at"] = datetime.now()
     
-    await db.debts.insert_one(debt_data)
+    result = await db.debts.insert_one(debt_data)
     await update_debtor_totals(debtor["id"])
     
+    # Remove the MongoDB ObjectId from response
+    debt_data.pop("_id", None)
     return {"message": "تم تسجيل الدين بنجاح! 💀", "debt": debt_data}
 
 @app.post("/api/debts/voice")
